@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foto – Kia Picanto Active 1.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#202020;color:#fff;font-family:Arial,Helvetica,sans-serif}
+main{max-width:1400px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+button,.back{border:1px solid #e6a9af;border-radius:8px;padding:12px 16px;font:inherit;background:#fff0f1;color:#88101c;text-decoration:none}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.back{display:inline-block;margin-bottom:16px}
+figure{margin:0;text-align:center}
+figure img{display:block;width:100%;height:auto;max-height:calc(100dvh - 200px);object-fit:contain}
+figcaption{margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Torna all'annuncio</a>
+<nav aria-label="Navigazione foto">
+<button id="previous" type="button" disabled>← Precedente</button>
+<span id="position" role="status">1 / 4</span>
+<button id="next" type="button">Successiva →</button>
+</nav>
+<figure>
+<img id="photo" src="res/front.jpg" alt="Vista anteriore">
+<figcaption id="caption">Vista anteriore</figcaption>
+</figure>
+<noscript><p>Abilita JavaScript per scorrere tutte le foto.</p></noscript>
+</main>
+<script>
+const photos = [
+  {name: 'front', description: 'Vista anteriore'},
+  {name: 'interior', description: 'Interni'},
+  {name: 'rear', description: 'Vista posteriore'},
+  {name: 'side', description: 'Vista laterale'}
+];
+const photo = document.querySelector('#photo');
+const caption = document.querySelector('#caption');
+const position = document.querySelector('#position');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const requestedPhoto = new URLSearchParams(location.search).get('photo');
+let index = Math.max(0, photos.findIndex(item => item.name === requestedPhoto));
+
+function showPhoto() {
+  const selected = photos[index];
+  photo.src = `res/${selected.name}.jpg`;
+  photo.alt = selected.description;
+  caption.textContent = selected.description;
+  position.textContent = `${index + 1} / ${photos.length}`;
+  previous.disabled = index === 0;
+  next.disabled = index === photos.length - 1;
+}
+
+previous.addEventListener('click', () => {
+  if (index > 0) {
+    index--;
+    showPhoto();
+  }
+});
+next.addEventListener('click', () => {
+  if (index < photos.length - 1) {
+    index++;
+    showPhoto();
+  }
+});
+showPhoto();
+</script>
+</body>
+</html>

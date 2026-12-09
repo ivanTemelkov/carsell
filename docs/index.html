@@ -7,9 +7,29 @@
 <style>
 *{box-sizing:border-box} :root{--red:#b71928;--dark:#88101c;--pale:#fff0f1;--line:#e6a9af} body{margin:0;background:#eee;font-family:Arial,Helvetica,sans-serif;color:#202020;text-align:center} .sheet{container-type:inline-size;width:min(100%,210mm);min-height:297mm;margin:24px auto;background:white;padding:11mm 12mm 13mm;box-shadow:0 4px 24px #0002;display:flex;flex-direction:column} h1,h2,p{margin:0} h1{font-size:7.6cqw;color:var(--red);font-weight:900;letter-spacing:.02em} h2{font-size:4.1cqw;margin-top:3cqw;font-weight:800} .panel{border:1px solid var(--line);border-radius:2cqw;background:var(--pale)} .price{margin-top:4cqw;padding:2.6cqw 1cqw;font-size:10cqw;font-weight:900;color:var(--dark)} .specs{margin:4cqw 0 4.5cqw;font-size:3cqw;font-weight:800} .specs p+p{font-size:2.4cqw;font-weight:400;margin-top:2cqw} .benefit{padding:1.8cqw 1cqw;color:var(--dark);font-size:3.3cqw;font-weight:800;line-height:1.15} .benefit strong{display:block;font-size:5.1cqw} .benefit+.benefit{margin-top:2.4cqw} .note{font-size:1.65cqw;font-weight:400;color:#555;margin-top:1.7cqw;line-height:1.4} .care{margin:4.5cqw 0 4cqw;font-size:2.9cqw;font-weight:800} .care p+p{font-size:2.3cqw;font-weight:400;margin-top:1.5cqw} .equipment{border-top:1px solid #ccc;padding-top:2.6cqw;margin:0 3cqw;color:#555;font-size:2.2cqw;font-weight:700} .equipment p+p{font-size:2cqw;font-weight:400;margin-top:1.5cqw;line-height:1.5} .contact{margin-top:auto;padding:3cqw 1cqw 4.5cqw;color:var(--dark);font-weight:800;font-size:2.5cqw} .phone{display:block;color:inherit;text-decoration:none;font-size:7cqw;margin-top:3cqw;font-weight:900;white-space:nowrap} footer{font-size:1.8cqw;color:#555;margin-top:2.3cqw} @media screen and (max-width:794px){.sheet{margin:0;min-height:141.43vw;padding:5.2vw 5.7vw 6.2vw;box-shadow:none}} @page{size:A4 portrait;margin:0} @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{width:210mm;height:297mm;min-height:0;margin:0;box-shadow:none;break-inside:avoid}}
 </style>
+<style>
+.gallery{margin-top:4cqw}
+.previews{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 12px}
+.previews a{flex:1 0 100px;max-width:calc((100% - 36px)/4);border:3px solid transparent;border-radius:8px;overflow:hidden}
+.previews a[aria-current="true"]{border-color:var(--red)}
+.previews a:focus-visible,.full-photo:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+.previews img{display:block;width:100%;height:90px;object-fit:cover}
+.full-photo{display:block;margin-top:8px;background:#f5f5f5;border-radius:8px;overflow:hidden}
+.full-photo img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+@media print{.gallery{display:none}}
+</style>
 </head>
 <body><main class="sheet">
 <header><h1>VENDESI</h1><h2>KIA PICANTO ACTIVE 1.0</h2></header>
+<section class="gallery" aria-label="Foto dell'auto">
+<nav class="previews" aria-label="Scegli una foto">
+<a href="res/front.jpg" aria-current="true"><img src="res/preview_front.jpg" alt="Vista anteriore"></a>
+<a href="res/interior.jpg"><img src="res/preview_interior.jpg" alt="Interni"></a>
+<a href="res/rear.jpg"><img src="res/preview_rear.jpg" alt="Vista posteriore"></a>
+<a href="res/side.jpg"><img src="res/preview_side.jpg" alt="Vista laterale"></a>
+</nav>
+<a class="full-photo" href="photos.html?photo=front" aria-label="Apri la galleria fotografica"><img id="selected-photo" src="res/front.jpg" alt="Vista anteriore"></a>
+</section>
 <div class="panel price">8.900 €</div>
 <section class="specs" aria-label="Caratteristiche"><p>FEBBRAIO 2020 &nbsp; • &nbsp; CIRCA 60.000 KM</p><p>BENZINA &nbsp; • &nbsp; CAMBIO MANUALE &nbsp; • &nbsp; ROSSA</p></section>
 <section class="panel benefit">IDEALE PER<strong>NEOPATENTATI</strong></section>
@@ -18,4 +38,21 @@
 <section class="equipment"><p>DOTAZIONI ACTIVE</p><p>Climatizzatore &nbsp;•&nbsp; Bluetooth e vivavoce &nbsp;•&nbsp; Comandi al volante</p></section>
 <section class="panel contact">CONTATTO<a class="phone" href="tel:+393400764566">340 076 4566</a></section>
 <footer>VENDITA PRIVATA &nbsp;•&nbsp; PROVINCIA DI VICENZA</footer>
-</main></body></html>
+</main>
+<script>
+const previews = document.querySelector('.previews');
+const selectedPhoto = document.querySelector('#selected-photo');
+const fullPhoto = document.querySelector('.full-photo');
+previews.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  selectedPhoto.src = link.href;
+  selectedPhoto.alt = link.querySelector('img').alt;
+  const photo = new URL(link.href).pathname.split('/').pop().replace('.jpg', '');
+  fullPhoto.href = `photos.html?photo=${encodeURIComponent(photo)}`;
+  previews.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  link.setAttribute('aria-current', 'true');
+});
+</script>
+</body></html>
